@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Customer Feedback System</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome (for icons) -->
+  <script src="https://kit.fontawesome.com/yourkitid.js" crossorigin="anonymous"></script>
+  <!-- If you don't have a kit, remove the script and replace icons with text -->
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="brand">
+      <div>
+        <h1>Customer Feedback</h1>
+        <p class="tag">Your feedback counts! Rate, review and shine.</p>
+      </div>
+      <button id="theme-toggle" class="theme-btn">🌙 Dark/Light</button>
+    </header>
+
+    <section class="form-section card">
+      <h2 id="form-title">Add Feedback</h2>
+      <form id="feedback-form">
+        <input type="hidden" id="feedback-id" value="">
+        <div class="row">
+          <label>Name<input id="name" type="text" required></label>
+          <label>Email<input id="email" type="email" required></label>
+        </div>
+        <div class="row">
+          <label>Rating
+            <select id="rating" required>
+              <option value="5">5 - Excellent</option>
+              <option value="4">4 - Very Good</option>
+              <option value="3">3 - Good</option>
+              <option value="2">2 - Fair</option>
+              <option value="1">1 - Poor</option>
+            </select>
+          </label>
+        </div>
+        <label>Comment
+          <textarea id="comment" rows="4" placeholder="Write a quick comment..."></textarea>
+        </label>
+
+        <div class="form-actions">
+          <button type="submit" id="submit-btn">Submit</button>
+          <button type="button" id="reset-btn" class="muted">Reset</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="controls card">
+      <div>
+        <label>Sort by:
+          <select id="sort-by">
+            <option value="date_desc">Date (new → old)</option>
+            <option value="date_asc">Date (old → new)</option>
+            <option value="rating_desc">Rating (high → low)</option>
+            <option value="rating_asc">Rating (low → high)</option>
+          </select>
+        </label>
+        <button id="apply-sort">Apply</button>
+        <button id="refresh">Refresh</button>
+      </div>
+    </section>
+
+    <section class="visualization card">
+      <h3>Hash Table Visualization</h3>
+      <div id="buckets" class="buckets-grid"></div>
+    </section>
+
+    <section class="list card">
+      <h3>Feedbacks</h3>
+      <div id="feedback-list" class="feedback-list"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

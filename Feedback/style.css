@@ -1,0 +1,244 @@
+/* Global Styling */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(-45deg, #0f2027, #203a43, #2c5364);
+  background-size: 400% 400%;
+  animation: gradientBG 12s ease infinite;
+  color: #fff;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 40px 15px;
+}
+
+@keyframes gradientBG {
+  0% {background-position: 0% 50%;}
+  50% {background-position: 100% 50%;}
+  100% {background-position: 0% 50%;}
+}
+
+.container {
+  max-width: 1100px;
+  width: 100%;
+}
+
+/* Brand Header */
+.brand {
+  text-align: center;
+  margin-bottom: 30px;
+}
+:root {
+  --bg-gradient: linear-gradient(-45deg, #0f2027, #203a43, #2c5364);
+  --card-bg: rgba(255, 255, 255, 0.08);
+  --text-color: #fff;
+  --input-bg: rgba(255,255,255,0.1);
+  --accent: #23d5ab;
+}
+
+[data-theme="light"] {
+  --bg-gradient: linear-gradient(-45deg, #f5f7fa, #c3cfe2);
+  --card-bg: rgba(255,255,255,0.3);
+  --text-color: #111;
+  --input-bg: rgba(255,255,255,0.5);
+  --accent: #23a6d5;
+}
+
+body {
+  background: var(--bg-gradient);
+  color: var(--text-color);
+  transition: all 0.5s ease;
+}
+
+.card {
+  background: var(--card-bg);
+  transition: all 0.5s ease;
+}
+
+form input, form select, form textarea {
+  background: var(--input-bg);
+  transition: all 0.5s ease;
+}
+
+.glow-btn {
+  box-shadow: 0 4px 15px var(--accent);
+}
+
+.glow-btn:hover {
+  box-shadow: 0 6px 20px var(--accent);
+}
+.brand h1 {
+  font-size: 2.5rem;
+  font-weight: 600;
+  text-shadow: 0 4px 12px rgba(0,0,0,0.4);
+}
+
+.brand .tag {
+  font-size: 1rem;
+  font-weight: 300;
+  opacity: 0.8;
+}
+
+/* Card Styles */
+.card {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  border-radius: 16px;
+  padding: 25px;
+  margin-bottom: 25px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+  transform-style: preserve-3d;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.card:hover {
+  transform: rotateX(5deg) rotateY(-5deg) scale(1.02);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+}
+
+/* Form Section */
+.form-section h2 {
+  margin-bottom: 15px;
+  font-weight: 500;
+}
+
+form label {
+  display: block;
+  margin-bottom: 12px;
+  font-weight: 400;
+}
+
+form input, form select, form textarea {
+  width: 100%;
+  padding: 12px;
+  margin-top: 6px;
+  border: none;
+  border-radius: 8px;
+  outline: none;
+  font-size: 1rem;
+  color: #fff;
+  background: rgba(255,255,255,0.1);
+  transition: 0.3s ease;
+}
+
+form input:focus, form select:focus, form textarea:focus {
+  background: rgba(255,255,255,0.2);
+  box-shadow: 0 0 12px rgba(35,213,171,0.8);
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+button {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+#submit-btn {
+  background: linear-gradient(90deg, #23a6d5, #23d5ab);
+  color: #fff;
+  box-shadow: 0 4px 15px rgba(35,213,171,0.6);
+}
+
+#submit-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 20px rgba(35,213,171,0.9);
+}
+
+.muted {
+  background: rgba(255,255,255,0.2);
+  color: #eee;
+}
+
+.muted:hover {
+  background: rgba(255,255,255,0.35);
+}
+
+/* Controls Section */
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.controls select, .controls button {
+  margin-left: 10px;
+}
+
+/* Visualization Section */
+.visualization h3 {
+  margin-bottom: 10px;
+}
+
+.buckets-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.bucket {
+  background: rgba(255,255,255,0.12);
+  border-radius: 10px;
+  padding: 12px;
+  text-align: center;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  transition: transform 0.3s ease;
+}
+
+.bucket:hover {
+  transform: translateY(-5px) scale(1.05);
+}
+
+/* Feedback List Section */
+.feedback-list {
+  display: grid;
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.feedback-card {
+  background: rgba(255,255,255,0.1);
+  border-radius: 12px;
+  padding: 15px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.25);
+  transform: perspective(800px) rotateX(0deg);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.feedback-card:hover {
+  transform: perspective(800px) rotateX(5deg);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+}
+
+.feedback-card h4 {
+  margin-bottom: 6px;
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+.feedback-card small {
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+
+.feedback-card .rating {
+  margin: 8px 0;
+  color: #ffd700;
+  font-size: 1.2rem;
+}
